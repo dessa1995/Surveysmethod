@@ -12,18 +12,19 @@
         body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
         .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
         .tab-active { border-bottom: 4px solid #6366f1; color: #6366f1; }
-        .card-bounce:hover { transform: translateY(-5px); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .mode-card { cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .mode-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
         .correct-flash { animation: flashCorrect 0.4s ease-in-out; }
         @keyframes flashCorrect { 0%, 100% { background-color: transparent; } 50% { background-color: #dcfce7; } }
         .wrong-shake { animation: shake 0.3s; }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-        .content-card { border-left: 5px solid #6366f1; transition: all 0.3s; }
-        .content-card:hover { border-left-width: 10px; background-color: #f5f3ff; }
+        .target-btn.selected { background-color: #6366f1 !important; color: white !important; border-color: #4338ca !important; }
+        .content-card { border-left: 6px solid #6366f1; background: white; }
     </style>
 </head>
 <body class="min-h-screen text-slate-800">
 
-    <!-- Header -->
+    <!-- Navigation -->
     <nav class="sticky top-0 z-50 glass shadow-md border-b border-indigo-100">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <h1 class="text-2xl font-black text-indigo-700 tracking-tighter cursor-pointer" onclick="changeTab('home')">사문 자료수집 끝판왕</h1>
@@ -35,374 +36,281 @@
         </div>
     </nav>
 
-    <main class="max-w-6xl mx-auto px-4 py-10">
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-10">
         
         <!-- HOME -->
-        <section id="view-home" class="view active text-center space-y-10 py-10">
-            <div class="space-y-4">
-                <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full font-bold text-sm uppercase tracking-widest">Ultimate Study Guide</span>
-                <h2 class="text-5xl md:text-7xl font-black text-slate-900 leading-tight">자료 수집 방법,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">단 한 번에</span> 정리하세요.</h2>
-                <p class="text-slate-500 text-xl max-w-2xl mx-auto leading-relaxed">2027 수특 선지와 지도서 심화 개념을 모두 녹여낸<br>역대급 인터랙티브 학습 앱입니다.</p>
+        <section id="view-home" class="view active space-y-12 py-10">
+            <div class="text-center space-y-4">
+                <h2 class="text-5xl md:text-6xl font-black text-slate-900 leading-tight tracking-tight">자료 수집 방법,<br><span class="text-indigo-600">서열</span>까지 정복하기</h2>
+                <p class="text-slate-500 text-lg md:text-xl font-medium">교과서의 모든 특징을 정확하게 분류하고 나열해 보세요.</p>
             </div>
             
-            <div class="flex justify-center gap-6 flex-wrap">
-                <button onclick="changeTab('summary')" class="group relative px-10 py-5 bg-white border-2 border-indigo-600 text-indigo-600 font-black rounded-3xl overflow-hidden shadow-xl transition-all hover:bg-indigo-50">
-                    심화 학습 정리
-                </button>
-                <button onclick="changeTab('compare')" class="px-10 py-5 bg-indigo-600 text-white font-black rounded-3xl shadow-xl transition-all hover:bg-indigo-700 hover:scale-105">
-                    30문항 비교 게임 시작
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-12">
-                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100 text-left space-y-2">
-                    <div class="text-3xl">🧩</div>
-                    <h4 class="font-bold">공통점 정리</h4>
-                    <p class="text-xs text-slate-500">질문지-면접의 공통점 등 학생들이 자주 낚이는 포인트 정리</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto pt-10">
+                <div onclick="changeTab('summary')" class="mode-card p-10 bg-white rounded-[3rem] border-2 border-slate-100 shadow-lg flex flex-col items-center text-center space-y-6">
+                    <div class="w-24 h-24 bg-amber-100 rounded-3xl flex items-center justify-center text-5xl">📖</div>
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-black">심화 학습</h3>
+                        <p class="text-slate-500">풍성한 장단점 정리와<br>6대 핵심 비교 기준 족보</p>
+                    </div>
                 </div>
-                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100 text-left space-y-2">
-                    <div class="text-3xl">🃏</div>
-                    <h4 class="font-bold">30개 특징 카드</h4>
-                    <p class="text-xs text-slate-500">지엽적인 특징까지 완벽하게 분류하는 훈련</p>
+                <div onclick="changeTab('compare')" class="mode-card p-10 bg-white rounded-[3rem] border-2 border-slate-100 shadow-lg flex flex-col items-center text-center space-y-6">
+                    <div class="w-24 h-24 bg-indigo-100 rounded-3xl flex items-center justify-center text-5xl">🃏</div>
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-black">비교 게임</h3>
+                        <p class="text-slate-500">불필요한 선지는 가리고<br>서열 정복 트레이닝</p>
+                    </div>
                 </div>
-                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100 text-left space-y-2">
-                    <div class="text-3xl">📝</div>
-                    <h4 class="font-bold">15개 실전 퀴즈</h4>
-                    <p class="text-xs text-slate-500">수능 기출 수준의 고난도 4지선다형 문항</p>
-                </div>
-                <div class="p-6 bg-white rounded-3xl shadow-sm border border-slate-100 text-left space-y-2">
-                    <div class="text-3xl">📱</div>
-                    <h4 class="font-bold">풀 반응형</h4>
-                    <p class="text-xs text-slate-500">PC, 태블릿, 모바일 어디서든 쾌적하게</p>
+                <div onclick="changeTab('quiz')" class="mode-card p-10 bg-white rounded-[3rem] border-2 border-slate-100 shadow-lg flex flex-col items-center text-center space-y-6">
+                    <div class="w-24 h-24 bg-rose-100 rounded-3xl flex items-center justify-center text-5xl">🔥</div>
+                    <div class="space-y-2">
+                        <h3 class="text-3xl font-black">종합 퀴즈</h3>
+                        <p class="text-slate-500">실전 15문항 전체 세트<br>상세 해설로 약점 보완</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SUMMARY -->
-        <section id="view-summary" class="view hidden space-y-8">
-            <div class="border-b pb-4">
-                <h2 class="text-4xl font-black text-slate-900">📖 심화 학습 대시보드</h2>
-                <p class="text-slate-500">개조식 정리부터 자료 간 비교 포인트까지 꽉 채웠습니다.</p>
+        <!-- SUMMARY SECTION -->
+        <section id="view-summary" class="view hidden space-y-12">
+            <div class="border-b pb-6">
+                <h2 class="text-4xl font-black text-slate-900">📖 자료 수집 방법 심화 요약</h2>
+                <p class="text-slate-500 mt-2">교과서 및 수능특강을 바탕으로 한 장단점과 핵심 서열입니다.</p>
             </div>
 
-            <!-- Comparison Table for Commonalities -->
-            <div class="bg-indigo-900 text-white p-8 rounded-3xl shadow-2xl space-y-6">
-                <h3 class="text-2xl font-black flex items-center gap-2">✨ 수능 빈출: 자료 수집 방법 비교 포인트</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">언어적 상호작용 필수</p>
-                        <p class="text-sm">질문지법(문자) + 면접법(구술)<br><span class="text-xs opacity-70">*참여 관찰법은 언어적 상호작용 없이도 수집 가능!</span></p>
+            <!-- 1. 개별 방법론 상세 (최상단) -->
+            <div id="summary-accordion" class="grid grid-cols-1 gap-6"></div>
+
+            <!-- 2. 비교 기준 및 공통점 (하단 배치) -->
+            <div class="bg-slate-900 text-white p-10 md:p-14 rounded-[4rem] shadow-2xl space-y-12">
+                <div class="flex items-center gap-4 border-b border-white/10 pb-6">
+                    <span class="text-4xl">🏆</span>
+                    <h3 class="text-3xl font-black">교과서 핵심 비교 기준 (서열 정리)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Standardization</p>
+                        <h4 class="text-xl font-bold mb-4">표준화·구조화 정도</h4>
+                        <p class="text-indigo-200 text-lg font-black">실험법 > 질문지법 > 면접법 > 참여관찰법</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">통제된 조건의 실험법이 가장 높고, 현장의 참여관찰법이 가장 낮음.</p>
                     </div>
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">구조화·표준화 (양적)</p>
-                        <p class="text-sm">실험법 + 질문지법<br><span class="text-xs opacity-70">*질적 연구(면접, 관찰)는 비구조화/비표준화.</span></p>
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Actualness</p>
+                        <h4 class="text-xl font-bold mb-4">자료의 실제성(생생함)</h4>
+                        <p class="text-indigo-200 text-lg font-black">참여관찰법 > 면접법 > 양적 연구</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">자연스러운 행동을 포착하는 관찰법이 가장 높고, 인위적 상황인 실험/질문지가 낮음.</p>
                     </div>
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">시공간 제약 극복</p>
-                        <p class="text-sm">문헌 연구법 + 질문지법(전자)<br><span class="text-xs opacity-70">*가장 강력한 것은 문헌 연구법.</span></p>
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Objectivity</p>
+                        <h4 class="text-xl font-bold mb-4">연구자의 객관성 유지</h4>
+                        <p class="text-indigo-200 text-lg font-black">양적 연구 > 면접법 > 참여관찰법</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">수치 중심의 양적 연구는 객관성이 높으나, 질적 연구는 해석 개입으로 객관성이 낮음.</p>
                     </div>
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">연구자의 주관 개입</p>
-                        <p class="text-sm">모든 방법 가능하나,<br>참여 관찰법 > 면접법 > 질문지법 순으로 위험.</p>
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Generalization</p>
+                        <h4 class="text-xl font-bold mb-4">일반화 가능성</h4>
+                        <p class="text-indigo-200 text-lg font-black">양적 연구 > 면접법 > 참여관찰법</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">대규모 표본을 사용하는 양적 연구가 일반화와 법칙 발견에 가장 유리함.</p>
                     </div>
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">실제성/생생함</p>
-                        <p class="text-sm">참여 관찰법(최고) > 면접법 > 질문지법<br><span class="text-xs opacity-70">*실험법은 인위적이라 실제성 가장 낮음.</span></p>
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Economy</p>
+                        <h4 class="text-xl font-bold mb-4">시간 및 비용의 경제성</h4>
+                        <p class="text-indigo-200 text-lg font-black">문헌연구·질문지 > 실험법 > 면접 > 참여관찰</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">기존 자료나 대량 조사가 경제적이며, 현장 대기가 필요한 관찰법은 비경제적임.</p>
                     </div>
-                    <div class="bg-white/10 p-5 rounded-2xl border border-white/20">
-                        <p class="font-bold text-amber-300 mb-2">2차 자료 활용</p>
-                        <p class="text-sm">문헌 연구법(주된 도구)<br><span class="text-xs opacity-70">*다른 모든 방법도 문헌을 참고할 수는 있음.</span></p>
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/10">
+                        <p class="text-amber-300 font-bold mb-3 text-sm tracking-widest uppercase">Context</p>
+                        <h4 class="text-xl font-bold mb-4">심층적 이해(맥락 파악)</h4>
+                        <p class="text-indigo-200 text-lg font-black">참여관찰법 > 면접법 > 양적 연구</p>
+                        <p class="mt-3 text-xs opacity-60 leading-relaxed">주관적 동기와 의미를 깊이 있게 파악하는 질적 연구의 핵심 장점.</p>
                     </div>
                 </div>
-            </div>
 
-            <div id="summary-accordion" class="grid grid-cols-1 gap-4">
-                <!-- Injected via JS -->
+                <div class="p-10 bg-indigo-600/20 rounded-[3rem] border border-indigo-400/30">
+                    <h4 class="text-2xl font-black text-indigo-300 mb-8 flex items-center gap-3">⚠️ 수능 빈출: '낚이기 쉬운' 공통점 정리</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm md:text-base">
+                        <div class="space-y-4">
+                            <p>✅ <span class="text-indigo-300 font-bold">질문지법 & 면접법:</span> 연구 대상자와의 <b>언어적 상호작용</b>을 필수로 함.</p>
+                            <p>✅ <span class="text-indigo-300 font-bold">면접법 & 참여관찰법:</span> 문맹자나 영유아 등 언어 구사 능력이 낮은 대상에게도 실시 가능.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <p>✅ <span class="text-indigo-300 font-bold">실험법 & 질문지법:</span> <b>방법론적 일원론</b>(실증적 연구)에 기초함.</p>
+                            <p>✅ <span class="text-indigo-300 font-bold">모든 방법:</span> 연구자의 주관 및 가치가 개입될 위험은 공통적으로 존재함.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- COMPARE GAME -->
-        <section id="view-compare" class="view hidden space-y-6">
-            <div class="text-center space-y-2">
-                <h2 class="text-3xl font-black">🃏 30문항 카드 분류 트레이닝</h2>
-                <div class="inline-block px-4 py-1 bg-indigo-100 text-indigo-600 rounded-full font-bold text-sm">진행도: <span id="game-progress">0%</span></div>
+        <section id="view-compare" class="view hidden space-y-8 text-center">
+            <div class="space-y-4">
+                <h2 class="text-4xl font-black text-slate-900">🃏 카드 분류 & 서열 트레이닝</h2>
+                <div class="flex justify-center gap-4">
+                    <span class="px-6 py-2 bg-indigo-100 text-indigo-600 rounded-full font-bold">진행: <span id="game-progress">0%</span></span>
+                    <span id="game-instruction" class="px-6 py-2 bg-rose-100 text-rose-600 rounded-full font-bold animate-pulse">상태 로딩 중...</span>
+                </div>
             </div>
 
-            <div class="flex flex-col items-center gap-8 py-10">
-                <div id="active-card" class="w-full max-w-sm h-52 bg-white border-4 border-indigo-500 rounded-[2rem] shadow-2xl flex items-center justify-center p-8 text-2xl font-black text-slate-700 text-center cursor-default select-none transition-all">
-                    카드를 가져오는 중...
-                </div>
-                
-                <div class="w-full max-w-4xl grid grid-cols-2 md:grid-cols-5 gap-3" id="game-targets">
-                    <!-- Injected via JS -->
-                </div>
+            <div class="flex flex-col items-center gap-10 py-10">
+                <div id="active-card" class="w-full max-w-xl min-h-[200px] bg-white border-4 border-indigo-500 rounded-[3rem] shadow-2xl flex items-center justify-center p-12 text-2xl font-black text-slate-700 select-none"></div>
+                <div id="game-targets" class="w-full max-w-5xl grid grid-cols-2 md:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
         <!-- QUIZ -->
         <section id="view-quiz" class="view hidden">
-            <div id="quiz-intro" class="text-center py-20 space-y-6">
-                <h2 class="text-5xl font-black">🔥 실전 종합 15제</h2>
-                <p class="text-slate-500 text-xl">수능 특강 변형 문제를 포함한 고난도 세트입니다.</p>
-                <button onclick="startQuiz()" class="px-12 py-5 bg-indigo-600 text-white text-2xl font-black rounded-3xl shadow-2xl hover:bg-indigo-700 transition-all hover:scale-105">지금 도전하기</button>
+            <div id="quiz-intro" class="text-center py-20 space-y-8">
+                <h2 class="text-6xl font-black text-slate-900 tracking-tight">🔥 실전 종합 15제</h2>
+                <p class="text-slate-500 text-xl font-medium">수능특강 선지 분석을 마친 고난도 문항들입니다.</p>
+                <button onclick="startQuiz()" class="px-16 py-7 bg-indigo-600 text-white text-3xl font-black rounded-[2rem] shadow-2xl hover:bg-indigo-700 transition-all hover:scale-105">도전 시작!</button>
             </div>
 
-            <div id="quiz-play" class="hidden max-w-3xl mx-auto space-y-8">
-                <div class="flex justify-between items-end">
+            <div id="quiz-play" class="hidden max-w-4xl mx-auto space-y-10">
+                <div class="flex justify-between items-end bg-white p-6 rounded-3xl shadow-sm border border-indigo-50">
                     <div>
-                        <span id="quiz-num" class="text-indigo-600 font-black text-2xl">Q1</span>
-                        <p id="quiz-category" class="text-xs text-slate-400 font-bold uppercase"></p>
+                        <span id="quiz-num" class="text-indigo-600 font-black text-4xl italic">Q1</span>
+                        <p id="quiz-category" class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1"></p>
                     </div>
                     <div class="text-right">
-                        <p class="text-sm font-bold text-slate-500">현재 점수: <span id="quiz-score" class="text-indigo-600">0</span></p>
+                        <p class="text-sm font-bold text-slate-500 uppercase">Score</p>
+                        <p id="quiz-score" class="text-3xl font-black text-indigo-600">0</p>
                     </div>
                 </div>
-                
-                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
-                    <div id="quiz-bar" class="h-full bg-indigo-500 transition-all duration-500" style="width: 0%"></div>
+                <div class="w-full bg-slate-200 h-4 rounded-full overflow-hidden">
+                    <div id="quiz-bar" class="h-full bg-indigo-500 transition-all duration-700" style="width: 0%"></div>
                 </div>
-
-                <div id="quiz-card" class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-slate-100 space-y-8">
-                    <h3 id="quiz-q" class="text-2xl font-bold leading-snug"></h3>
-                    <div id="quiz-options" class="grid grid-cols-1 gap-4"></div>
+                <div id="quiz-card" class="bg-white p-14 rounded-[4rem] shadow-2xl border border-slate-100">
+                    <h3 id="quiz-q" class="text-2xl font-bold leading-relaxed mb-12"></h3>
+                    <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
                 </div>
-
-                <div id="quiz-feedback" class="hidden p-8 rounded-3xl transition-all">
-                    <h4 id="feedback-title" class="text-xl font-black mb-2"></h4>
-                    <p id="feedback-text" class="text-slate-700 leading-relaxed"></p>
-                    <button onclick="nextQuiz()" class="mt-6 px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700">다음 문제로</button>
+                <div id="quiz-feedback" class="hidden p-10 rounded-[3rem] border-4 shadow-xl">
+                    <h4 id="feedback-title" class="text-3xl font-black mb-4"></h4>
+                    <p id="feedback-text" class="text-slate-700 leading-relaxed text-lg font-medium"></p>
+                    <button onclick="nextQuiz()" class="mt-10 px-12 py-5 bg-indigo-600 text-white font-black rounded-2xl shadow-xl">다음 문항 →</button>
                 </div>
             </div>
 
-            <div id="quiz-finish" class="hidden text-center py-20 space-y-8">
-                <h2 class="text-5xl font-black">학습 결과</h2>
+            <div id="quiz-finish" class="hidden text-center py-20 space-y-10">
+                <h2 class="text-6xl font-black text-indigo-600 tracking-tighter">SUCCESS!</h2>
                 <div class="relative inline-block">
-                    <svg class="w-40 h-40 transform -rotate-90">
-                        <circle cx="80" cy="80" r="70" stroke="currentColor" stroke-width="12" fill="transparent" class="text-slate-200" />
-                        <circle cx="80" cy="80" r="70" stroke="currentColor" stroke-width="12" fill="transparent" class="text-indigo-600" id="result-circle" stroke-dasharray="440" stroke-dashoffset="440" />
+                    <svg class="w-64 h-64 transform -rotate-90">
+                        <circle cx="128" cy="128" r="115" stroke="currentColor" stroke-width="20" fill="transparent" class="text-slate-100" />
+                        <circle cx="128" cy="128" r="115" stroke="currentColor" stroke-width="20" fill="transparent" class="text-indigo-600" id="result-circle" stroke-dasharray="722" stroke-dashoffset="722" stroke-linecap="round" />
                     </svg>
-                    <div class="absolute inset-0 flex items-center justify-center text-4xl font-black" id="result-score-text">0점</div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="text-7xl font-black" id="result-score-text">0</span>
+                        <span class="text-xl font-bold text-slate-400">POINTS</span>
+                    </div>
                 </div>
-                <p id="result-comment" class="text-xl font-medium text-slate-600"></p>
-                <button onclick="changeTab('home')" class="px-10 py-4 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800">메인으로 돌아가기</button>
+                <p id="result-comment" class="text-3xl font-bold text-slate-700"></p>
+                <button onclick="changeTab('home')" class="px-14 py-6 bg-slate-900 text-white font-black rounded-[2rem] hover:bg-slate-800 transition-all">처음으로</button>
             </div>
         </section>
 
     </main>
 
     <script>
-        // --- DATA ---
         const studySections = [
             {
                 id: 'q', title: '질문지법 (Questionnaire)', icon: '📊', 
-                content: '다수를 대상으로 표준화된 문항을 통해 수집하는 방법입니다.',
+                content: '다수를 대상으로 표준화된 문항을 통해 수집하는 양적 연구의 대표 방법입니다.',
                 points: [
-                    '**장점**: 대규모 집단 조사가 가능하여 **시간과 비용의 경제성**이 매우 높음.',
-                    '**장점**: 분석의 객관성과 통계적 처리가 용이하여 **일반화**에 가장 유리함.',
-                    '**단점**: 질문지 회수율이 낮을 수 있으며, 문맹자에게 실시하기 어려움.',
-                    '**단점**: 질문을 오해하거나 무성의하게 답변할 가능성이 상존함.',
-                    '**핵심**: 문항 제작 시 **"이중 질문", "유도 질문", "배타성 결여"**를 반드시 피해야 함.'
+                    '**장점(경제성)**: 적은 비용으로 대규모 집단을 조사하기에 가장 효율적임.',
+                    '**장점(일반화)**: 수집된 자료의 계량화가 쉬워 분석의 객관성과 **일반화**에 매우 유리함.',
+                    '**장점(비교)**: 동일한 문항을 사용하므로 응답자 간의 반응 비교가 매우 용이함.',
+                    '**단점(회수율)**: 질문지 회수율이나 응답률이 낮으면 표본의 대표성이 훼손되어 일반화가 곤란함.',
+                    '**단점(신뢰성)**: 응답자가 질문을 오해하거나 무성의하게 답변할 가능성이 상존함.',
+                    '**주의사항**: 선택지는 모든 답변을 포함하는 **포괄성**과 중복되지 않는 **상호 배타성**을 갖춰야 함.'
                 ]
             },
             {
                 id: 'e', title: '실험법 (Experiment)', icon: '🧪', 
-                content: '변수를 인위적으로 조작하여 인과 관계를 명확히 규명하는 방법입니다.',
+                content: '인위적 통제 상황에서 인과 관계를 파악하는 실증 연구의 핵심입니다.',
                 points: [
-                    '**장점**: 모든 방법 중 **인과 관계 파악**에 가장 유리함. 정밀한 연구 가능.',
-                    '**단점**: 인간을 대상으로 하므로 **윤리적 문제**가 발생하기 쉬움.',
-                    '**단점**: 실험실이라는 인위적 상황 때문에 **실제성(현실성)**이 떨어질 수 있음.',
-                    '**단점**: 대상자가 실험임을 인지하여 행동이 변하는 **호손 효과** 위험.',
-                    '**핵심**: 독립 변수 조작을 가하는 **실험 집단**과 아무 조치도 하지 않는 **통제 집단** 비교.'
+                    '**최고의 표준화**: 모든 자료 수집 방법 중 **표준화 및 구조화 정도가 가장 높음**.',
+                    '**장점(인과관계)**: 법칙 발견 및 변수 간의 **인과 관계 규명**에 가장 유리하고 정밀함.',
+                    '**장점(객관성)**: 변수를 엄격하게 통제하므로 연구자의 주관 개입을 최소화할 수 있음.',
+                    '**단점(인위성)**: 실험실 상황은 실제 사회와 달라 **실제성(현실성)**이 모든 방법 중 가장 낮음.',
+                    '**단점(윤리성)**: 인간을 대상으로 하는 인위적 조작은 인권 침해 및 윤리적 비판 소지가 큼.',
+                    '**호손 효과**: 대상자가 관찰받고 있음을 알고 행동을 의도적으로 바꾸어 결과가 왜곡되는 현상 주의.'
                 ]
             },
             {
                 id: 'i', title: '면접법 (Interview)', icon: '🗣️', 
-                content: '조사 대상자와 대면하여 심층적인 정보를 얻는 질적 연구 방법입니다.',
+                content: '언어적 상호작용으로 주관적 세계를 이해하는 질적 연구의 대표 도구입니다.',
                 points: [
-                    '**장점**: 상황에 따라 질문 수정이 가능한 **유연성**이 매우 높음.',
-                    '**장점**: 문맹자에게도 실시 가능하며, 비언어적 정보(표정, 말투) 수집 가능.',
-                    '**단점**: 시간과 비용이 많이 들고, 소수만을 대상으로 하여 **일반화 곤란**.',
-                    '**단점**: 조사자의 주관적 편견이 개입될 위험이 크며 숙련된 면접자가 필요함.',
-                    '**핵심**: 조사자와 피조사자 간의 정서적 친밀감인 **래포(Rapport)** 형성이 성공의 관건.'
+                    '**장점(심층성)**: 내면의 가치, 신념, 동기 등 **심층적 정보** 수집에 유리함.',
+                    '**장점(유연성)**: 상황에 따라 질문 순서와 내용을 조정할 수 있는 **유연성(융통성)**이 매우 높음.',
+                    '**장점(문맹자)**: 글을 모르는 사람에게도 실시 가능하며, 표정이나 어조 등 **비언어적 정보** 수집 가능.',
+                    '**단점(비경제성)**: 일일이 대면해야 하므로 시간과 비용 소모가 크고 대규모 조사에 부적합함.',
+                    '**단점(주관성)**: 조사자의 주관적 편견이 개입될 위험이 크며 숙련된 면접자가 필요함.',
+                    '**래포(Rapport)**: 조사자와 대상자 간의 정서적 친밀감 형성이 자료의 질을 결정함.'
                 ]
             },
             {
-                id: 'p', title: '참여 관찰법 (Observation)', icon: '👀', 
-                content: '현장에 직접 들어가 생활하며 생생한 자료를 수집하는 방법입니다.',
+                id: 'p', title: '참여 관찰법 (Participant Observation)', icon: '👀', 
+                content: '현장에 뛰어들어 생생한 실제 행동을 포착하는 방법입니다.',
                 points: [
-                    '**장점**: 자료의 **실제성(현지성)**이 모든 자료 수집 방법 중 가장 높음.',
-                    '**장점**: 의사소통이 불가능한 대상(영유아, 원시 부족 등) 연구에 필수적임.',
-                    '**단점**: 관찰하려는 현상이 나타날 때까지 기다려야 하므로 시간 소요가 매우 큼.',
-                    '**단점**: 돌발 상황 통제가 불가능하며, 연구자의 주관이 가장 크게 개입될 수 있음.',
-                    '**핵심**: 연구자가 현지 문화에 너무 동화되어 객관성을 잃는 **현지인화(Go native)** 주의.'
+                    '**실제성 최고**: 모든 자료 수집 방법 중 자료의 **실제성(생생함, 현지성)**이 독보적으로 가장 높음.',
+                    '**장점(특수성)**: 의사소통이 불가능한 영유아나 원시 부족 연구에 필수적임. (문맹과 무관)',
+                    '**단점(비경제성)**: 관찰 대상 현상이 나타날 때까지 기다려야 하므로 시간과 비용 소모가 가장 큼.',
+                    '**단점(통제불능)**: 예상치 못한 돌발 상황을 인위적으로 통제할 수 없어 변수 분리가 어려움.',
+                    '**현지인화(Go native)**: 연구자가 현장에 너무 동화되어 객관성을 잃는 현상을 극히 경계해야 함.'
                 ]
             },
             {
-                id: 'l', title: '문헌 연구법 (Literature)', icon: '📚', 
-                content: '기존의 통계, 일기, 신문 등 2차 자료를 활용하는 방법입니다.',
+                id: 'l', title: '문헌 연구법 (Literature Review)', icon: '📚', 
+                content: '2차 자료를 통해 시공간의 벽을 넘는 연구의 기초입니다.',
                 points: [
-                    '**장점**: 현재 만날 수 없는 대상이나 과거 현상에 대한 **시공간적 제약 극복**.',
-                    '**장점**: 이미 존재하는 자료를 쓰므로 가장 경제적인 경우가 많음.',
-                    '**단점**: 문헌 자체의 신뢰성이 낮거나 편향되어 있을 경우 연구 전체가 위험함.',
-                    '**단점**: 2차 자료를 연구자가 자의적으로 해석할 주관적 개입의 우려.',
-                    '**핵심**: **양적 연구와 질적 연구 모두에서 병행**하여 널리 사용됨.'
+                    '**장점(경제성)**: 이미 존재하는 통계, 기록 등을 활용하므로 자료 수집 단계에서 매우 경제적임.',
+                    '**장점(시공간)**: 현재 만날 수 없는 과거 인물이나 멀리 떨어진 장소의 현상을 연구할 수 있는 유일한 대안임.',
+                    '**장점(통합)**: 양적 연구와 질적 연구 모두에서 선행 연구 검토를 위해 널리 사용됨.',
+                    '**단점(신뢰성)**: 자료 자체의 신뢰성 문제나 문헌 작성자의 편향성을 그대로 수용할 위험이 있음.',
+                    '**2차 자료**: 타인에 의해 이미 가공된 자료를 주된 분석 대상으로 삼음.'
                 ]
             }
         ];
 
-        const cards = [
-            { t: "구조화·표준화 정도가 가장 높음", target: "질문지법" },
-            { t: "인과 관계 규명에 가장 유리", target: "실험법" },
-            { t: "자료의 실제성(생생함)이 최고", target: "참여 관찰법" },
-            { t: "피조사자와의 래포(Rapport) 형성 필수", target: "면접법" },
-            { t: "시공간적 제약 극복에 가장 유리", target: "문헌 연구법" },
-            { t: "통계적 처리 및 일반화에 가장 유리", target: "질문지법" },
-            { t: "인간 대상의 윤리적 문제가 가장 큼", target: "실험법" },
-            { t: "비언어적 정보(표정, 몸짓) 수집 가능", target: "면접법" },
-            { t: "언어적 상호작용이 불가능한 대상 연구", target: "참여 관찰법" },
-            { t: "주로 2차 자료를 수집하여 활용", target: "문헌 연구법" },
-            { t: "시간과 비용의 경제성이 매우 높음", target: "질문지법" },
-            { t: "변수의 인위적 조작과 통제", target: "실험법" },
-            { t: "질문지법과 함께 언어적 상호작용 필수", target: "면접법" },
-            { t: "예상치 못한 상황 통제가 가장 어려움", target: "참여 관찰법" },
-            { t: "양적/질적 연구 모두에서 널리 병행됨", target: "문헌 연구법" },
-            { t: "회수율이 낮을 경우 표본의 대표성 문제", target: "질문지법" },
-            { t: "독립 변수와 종속 변수의 설정", target: "실험법" },
-            { t: "면접법보다 구조화 정도가 높음", target: "질문지법" },
-            { t: "연구 대상자의 문맹 여부와 무관함", target: "참여 관찰법" },
-            { t: "면접법에 비해 응답의 유연성이 낮음", target: "질문지법" },
-            { t: "실험 집단과 통제 집단의 설정", target: "실험법" },
-            { t: "현지성(현장감)이 가장 강한 방법", target: "참여 관찰법" },
-            { t: "연구자의 주관이 개입될 위험이 가장 큼", target: "참여 관찰법" },
-            { t: "심층적 정보 수집 및 유연성 높음", target: "면접법" },
-            { t: "실험법과 함께 양적 연구에 주로 사용", target: "질문지법" },
-            { t: "인위적인 상황에서 법칙을 발견함", target: "실험법" },
-            { t: "문헌 연구법과 함께 경제성이 높은 편", target: "질문지법" },
-            { t: "조사 대상자가 실험 중임을 인지(호손 효과)", target: "실험법" },
-            { t: "소수를 대상으로 심층적 가치 파악", target: "면접법" },
-            { t: "과거 인물이나 사건의 연구에 필수적", target: "문헌 연구법" }
+        const gameCards = [
+            { t: "표준화·구조화 정도가 높은 순서대로 나열하세요.", type: 'ranking', targets: ["실험법", "질문지법", "면접법", "참여 관찰법"], filter: ["실험법", "질문지법", "면접법", "참여 관찰법"] },
+            { t: "자료의 실제성(생생함)이 높은 순서대로 나열하세요.", type: 'ranking', targets: ["참여 관찰법", "면접법", "양적 연구"], filter: ["참여 관찰법", "면접법", "양적 연구"] },
+            { t: "연구자의 주관적 개입 가능성이 높은 순서대로 나열하세요.", type: 'ranking', targets: ["참여 관찰법", "면접법", "양적 연구"], filter: ["참여 관찰법", "면접법", "양적 연구"] },
+            { t: "일반화 및 법칙 발견에 유리한 순서대로 나열하세요.", type: 'ranking', targets: ["양적 연구", "면접법", "참여 관찰법"], filter: ["양적 연구", "면접법", "참여 관찰법"] },
+            { t: "경제성(시간/비용 절약)이 높은 순서대로 나열하세요.", type: 'ranking', targets: ["양적 연구", "면접법", "참여 관찰법"], filter: ["양적 연구", "면접법", "참여 관찰법"] },
+            { t: "연구 대상자와의 언어적 상호작용이 필수인 방법을 모두 고르세요.", type: 'selection', targets: ["질문지법", "면접법"], filter: ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"] },
+            { t: "조사 대상자의 문맹 여부와 상관없이 실시 가능한 방법을 모두 고르세요.", type: 'selection', targets: ["면접법", "참여 관찰법"], filter: ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"] },
+            { t: "방법론적 일원론(실증적 연구)에 기초하는 방법을 모두 고르세요.", type: 'selection', targets: ["실험법", "질문지법"], filter: ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"] },
+            { t: "시공간적 제약을 극복하기에 가장 유리한 방법은?", type: 'selection', targets: ["문헌 연구법"], filter: ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"] },
+            { t: "현지인화(Go native) 현상을 가장 경계해야 하는 방법은?", type: 'selection', targets: ["참여 관찰법"], filter: ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"] }
         ];
 
-        const quiz = [
-            {
-                cat: "질문지법",
-                q: "질문지법 제작 시 응답자의 선택지가 겹치지 않게 구성해야 하는 원칙은?",
-                o: ["포괄성의 원칙", "상호 배타성의 원칙", "가치 중립성의 원칙", "구조화의 원칙"],
-                a: 1,
-                d: "선택지 간의 내용이 중복되지 않아야 응답자가 혼란을 겪지 않습니다. 이를 상호 배타성의 원칙이라 합니다."
-            },
-            {
-                cat: "공통점",
-                q: "다음 중 '언어적 상호작용'을 필수로 하는 자료 수집 방법끼리 묶인 것은?",
-                o: ["질문지법, 참여 관찰법", "면접법, 실험법", "질문지법, 면접법", "참여 관찰법, 문헌 연구법"],
-                a: 2,
-                d: "질문지법은 문자로, 면접법은 구술로 언어적 상호작용을 합니다. 반면 참여 관찰법은 관찰만으로도 수집이 가능합니다."
-            },
-            {
-                cat: "실험법",
-                q: "실험법에서 독립 변수를 처치한 집단과 그렇지 않은 집단을 비교하는 이유는?",
-                o: ["인과 관계를 규명하기 위해", "윤리적 문제를 해결하기 위해", "실제성을 높이기 위해", "표본의 대표성을 위해"],
-                a: 0,
-                d: "실험 집단과 통제 집단을 비교함으로써 독립 변수가 종속 변수에 미친 영향(인과 관계)을 증명합니다."
-            },
-            {
-                cat: "질적 연구",
-                q: "면접법이 참여 관찰법에 비해 갖는 상대적 특징으로 옳은 것은?",
-                o: ["언어적 상호작용의 비중이 낮다.", "자료의 실제성이 더 높다.", "인위적 조작이 필수적이다.", "피조사자의 주관적 세계를 심층적으로 파악한다."],
-                a: 3,
-                d: "둘 다 심층적 파악이 목적이나, 면접법은 대화를 통해 구체적인 가치와 동기를 묻는 데 더 집중합니다."
-            },
-            {
-                cat: "문헌 연구법",
-                q: "문헌 연구법에 대한 설명으로 옳은 것은?",
-                o: ["주로 1차 자료를 수집하는 데 쓰인다.", "양적 연구에서는 사용되지 않는다.", "시공간적 제약을 극복하기에 용이하다.", "연구자의 주관이 개입될 여지가 전혀 없다."],
-                a: 2,
-                d: "문헌 연구법은 과거의 자료나 먼 곳의 자료(2차 자료)를 활용하므로 시공간의 한계를 넘을 수 있습니다."
-            },
-            {
-                cat: "종합 비교",
-                q: "표준화·구조화 정도가 높은 순서대로 바르게 나열된 것은?",
-                o: ["질문지법 > 실험법 > 면접법", "실험법 > 질문지법 > 참여 관찰법", "참여 관찰법 > 면접법 > 질문지법", "면접법 > 질문지법 > 실험법"],
-                a: 1,
-                d: "양적 연구 방법인 실험법과 질문지법이 구조화 정도가 높으며, 참여 관찰법이 가장 낮습니다."
-            },
-            {
-                cat: "참여 관찰법",
-                q: "참여 관찰법의 단점으로 가장 적절한 것은?",
-                o: ["문맹자에게는 실시할 수 없다.", "예상치 못한 돌발 상황을 통제하기 어렵다.", "법칙 발견과 일반화에 매우 유리하다.", "시간과 비용의 경제성이 모든 방법 중 최고다."],
-                a: 1,
-                d: "현장에서 직접 관찰하므로 변수를 통제하기 어렵고 현상이 나타날 때까지 기다려야 하는 단점이 있습니다."
-            },
-            {
-                cat: "수능 함정",
-                q: "질문지법에서 익명성이 보장될 경우의 장점은?",
-                o: ["조사자의 주관적 해석을 막을 수 있다.", "솔직한 응답을 유도하기 유리하다.", "회수율을 100%로 높일 수 있다.", "심층적인 래포 형성이 가능해진다."],
-                a: 1,
-                d: "익명이 보장되면 민감한 주제에 대해서도 솔직하게 응답할 가능성이 커집니다."
-            },
-            {
-                cat: "면접법",
-                q: "면접법을 실시할 때 가장 유의해야 할 사항은?",
-                o: ["문항의 표준화", "피조사자와의 래포 형성", "변수의 엄격한 통제", "표본의 통계적 대표성"],
-                a: 1,
-                d: "면접법은 상호 신뢰 관계(래포)가 형성되어야만 진솔하고 심층적인 정보를 얻을 수 있습니다."
-            },
-            {
-                cat: "공통점",
-                q: "질문지법과 실험법의 공통점으로 옳은 것은?",
-                o: ["주로 질적 연구에 활용된다.", "자료의 실제성이 매우 높다.", "방법론적 일원론을 바탕으로 한다.", "언어적 상호작용이 불필요하다."],
-                a: 2,
-                d: "둘 다 양적 연구의 도구이며, 사회 현상도 자연 현상처럼 연구할 수 있다는 방법론적 일원론을 전제합니다."
-            },
-            {
-                cat: "실험법",
-                q: "실험법의 윤리적 쟁점을 피하기 위한 최소한의 조치는?",
-                o: ["대상자에게 실험의 목적을 절대 알리지 않는다.", "사전 동의를 얻고 실험 후 디브리핑을 한다.", "통제 집단에는 보상을 주지 않는다.", "실험실이 아닌 현장에서만 실시한다."],
-                a: 1,
-                d: "충분한 사전 고지와 자발적 동의, 그리고 사후 설명(디브리핑)이 필수입니다."
-            },
-            {
-                cat: "문헌 연구법",
-                q: "문헌 연구법에서 말하는 '2차 자료'에 해당하는 것은?",
-                o: ["직접 관찰한 행동 일지", "연구자가 직접 실시한 면접 녹취록", "정부 기관이 발행한 통계 연보", "연구 대상자가 현장에서 보낸 편지(수집 전)"],
-                a: 2,
-                d: "다른 주체에 의해 이미 가공된 통계나 보고서 등은 2차 자료에 해당합니다."
-            },
-            {
-                cat: "질문지법",
-                q: "질문지법에서 모집단의 특성을 표본이 제대로 반영하지 못하는 경우는?",
-                o: ["무작위 추출을 했을 때", "표본의 크기가 너무 클 때", "특정 집단에 편향된 추출을 했을 때", "질문지가 구조화되어 있을 때"],
-                a: 2,
-                d: "표본이 모집단을 대표하지 못하면 조사 결과를 전체로 일반화할 수 없습니다."
-            },
-            {
-                cat: "참여 관찰법",
-                q: "참여 관찰법의 장점 중 '면접법'과 구별되는 특징은?",
-                o: ["심층적 이해가 가능하다.", "조사 대상자의 주관적 세계를 중시한다.", "언어적 상호작용 없이도 자료 수집이 가능하다.", "질적 연구의 대표적인 방법이다."],
-                a: 2,
-                d: "면접법은 대화(언어)가 필수적이나, 참여 관찰법은 관찰만으로도 가능하여 영유아 연구 등에 유리합니다."
-            },
-            {
-                cat: "마지막 문항",
-                q: "자료 수집 방법 선택 시 가장 우선적으로 고려해야 할 사항은?",
-                o: ["연구자의 편의성", "가장 저렴한 비용", "연구 주제와 목적에의 적합성", "최신 기술의 활용 여부"],
-                a: 2,
-                d: "어떤 방법이 최고인 것이 아니라, 연구 주제와 목적에 가장 잘 맞는 방법을 선택하는 것이 핵심입니다."
-            }
+        const quizQuestions = [
+            { cat: "실험법", q: "표준화 및 구조화 정도가 모든 방법 중 가장 높은 것은?", o: ["질문지법", "실험법", "면접법", "참여 관찰법"], a: 1, d: "실험법은 엄격한 통제 하에 진행되어 구조화 정도가 최고입니다." },
+            { cat: "공통점", q: "질문지법과 면접법의 공통적인 특징으로 옳은 것은?", o: ["실제성이 높다", "언어적 상호작용 필수", "방법론적 이원론", "표본의 대표성"], a: 1, d: "두 방법 모두 언어(문자/구술)를 통해 자료를 수집합니다." },
+            { cat: "실제성", q: "자료의 실제성이 가장 높은 수집 방법은?", o: ["질문지법", "실험법", "면접법", "참여 관찰법"], a: 3, d: "현장에서 직접 관찰하는 참여 관찰법이 실제성이 가장 높습니다." },
+            { cat: "문헌연구", q: "시공간의 제약을 극복하기 가장 유리한 방법은?", o: ["참여 관찰법", "면접법", "문헌 연구법", "실험법"], a: 2, d: "기존 기록을 활용하는 문헌 연구법은 과거 연구에 필수적입니다." },
+            { cat: "양적연구", q: "방법론적 일원론에 기초하는 방법끼리 묶인 것은?", o: ["질문지법-실험법", "면접법-관찰법", "질문지법-면접법", "실험법-관찰법"], a: 0, d: "질문지법과 실험법은 양적 연구(실증적 연구)의 핵심 도구입니다." },
+            { cat: "윤리성", q: "윤리적 문제가 가장 크게 대두되는 방법은?", o: ["문헌 연구법", "질문지법", "실험법", "면접법"], a: 2, d: "인위적 조작을 가하는 실험법은 인권 보호 문제가 큽니다." },
+            { cat: "질문지법", q: "선택지가 모든 가능성을 포함해야 한다는 원칙은?", o: ["배타성", "포괄성", "중립성", "유연성"], a: 1, d: "응답자가 자신의 답변을 찾지 못하는 일이 없도록 하는 것이 포괄성입니다." },
+            { cat: "경제성", q: "경제성이 높은 순서대로 바르게 나열된 것은?", o: ["질문지>면접>관찰", "관찰>면접>질문지", "면접>질문지>관찰", "질문지>관찰>면접"], a: 0, d: "대량 조사가 가능한 질문지법이 가장 경제적입니다." },
+            { cat: "호손효과", q: "실험 인지로 인해 행동이 바뀌는 현상은?", o: ["현지인화", "래포", "호손 효과", "내면화"], a: 2, d: "실험 대상자가 관찰을 의식하여 다르게 행동하는 현상입니다." },
+            { cat: "대상", q: "문맹자에게 실시하기 가장 곤란한 방법은?", o: ["관찰법", "면접법", "질문지법", "문헌연구법"], a: 2, d: "질문지법은 문자를 해독하고 답변을 직접 작성해야 합니다." },
+            { cat: "관찰법", q: "객관성을 잃고 대상에 동화되는 현상은?", o: ["호손 효과", "현지인화", "래포", "구조화"], a: 1, d: "참여 관찰법에서 연구자가 대상 문화에 너무 빠져드는 현상입니다." },
+            { cat: "일반화", q: "일반화 가능성이 가장 높은 방법은?", o: ["참여 관찰법", "면접법", "질문지법", "문헌 연구법"], a: 2, d: "대규모 표본 조사가 가능한 질문지법이 일반화에 최적입니다." },
+            { cat: "면접법", q: "조사자와 피조사자의 정서적 친밀감은?", o: ["호손", "래포", "동화", "통제"], a: 1, d: "신뢰 관계(래포)가 있어야 진솔한 답변을 얻을 수 있습니다." },
+            { cat: "서열", q: "표준화 정도가 높은 것부터 바르게 나열된 것은?", o: ["실험>질문지>면접>관찰", "질문지>실험>면접>관찰", "관찰>면접>질문지>실험", "실험>면접>질문지>관찰"], a: 0, d: "실험법이 가장 구조화되어 있으며 관찰법이 가장 낮습니다." },
+            { cat: "최종", q: "질적 연구의 공통된 특징으로 옳은 것은?", o: ["일반화 유리", "심층적 이해", "실제성 낮음", "구조화 높음"], a: 1, d: "질적 연구(면접/관찰)는 현상의 맥락과 의미를 깊게 파악합니다." }
         ];
 
-        // --- CORE LOGIC ---
-        let currentTab = 'home';
-        let gameShuffledCards = [];
         let gameIdx = 0;
+        let activeSelections = [];
         let quizIdx = 0;
         let quizScore = 0;
 
         function changeTab(tabId) {
-            currentTab = tabId;
             document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
             document.getElementById(`view-${tabId}`).classList.remove('hidden');
-            
             document.querySelectorAll('nav button').forEach(b => b.classList.remove('tab-active'));
             const activeBtn = document.getElementById(`tab-${tabId}`);
             if(activeBtn) activeBtn.classList.add('tab-active');
@@ -410,30 +318,29 @@
             if(tabId === 'summary') initSummary();
             if(tabId === 'compare') initGame();
             if(tabId === 'quiz') resetQuiz();
-            
-            gsap.from(`#view-${tabId}`, { opacity: 0, y: 30, duration: 0.5, ease: "power2.out" });
+            gsap.from(`#view-${tabId}`, { opacity: 0, y: 30, duration: 0.5 });
+            window.scrollTo(0,0);
         }
 
-        // --- SUMMARY ---
         function initSummary() {
             const container = document.getElementById('summary-accordion');
             container.innerHTML = studySections.map(s => `
-                <div class="bg-white rounded-[2rem] shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-white rounded-[2.5rem] shadow-sm border border-slate-200 overflow-hidden">
                     <button onclick="toggleAccordion('${s.id}')" class="w-full flex justify-between items-center p-6 md:p-8 hover:bg-indigo-50 transition-all">
-                        <div class="flex items-center gap-5">
-                            <span class="text-4xl">${s.icon}</span>
-                            <div class="text-left">
-                                <h4 class="text-xl font-black text-slate-900">${s.title}</h4>
-                                <p class="text-sm text-slate-500">${s.content}</p>
+                        <div class="flex items-center gap-5 text-left">
+                            <span class="text-4xl p-4 bg-slate-50 rounded-2xl shadow-inner">${s.icon}</span>
+                            <div>
+                                <h4 class="text-2xl font-black text-slate-900">${s.title}</h4>
+                                <p class="text-sm text-slate-500 font-medium">${s.content}</p>
                             </div>
                         </div>
-                        <span id="icon-${s.id}" class="text-indigo-600 font-bold text-xl">＋</span>
+                        <span id="icon-${s.id}" class="text-indigo-600 font-bold text-2xl">＋</span>
                     </button>
-                    <div id="content-${s.id}" class="hidden p-8 border-t border-indigo-50 bg-slate-50">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div id="content-${s.id}" class="hidden p-8 border-t border-slate-100 bg-slate-50/50">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             ${s.points.map(p => {
                                 const formatted = p.replace(/\*\*(.*?)\*\*/g, '<b class="text-indigo-700">$1</b>');
-                                return `<div class="p-4 bg-white rounded-2xl border border-slate-200 text-sm leading-relaxed">${formatted}</div>`;
+                                return `<div class="p-5 bg-white rounded-2xl border border-slate-200 text-sm leading-relaxed shadow-sm content-card">${formatted}</div>`;
                             }).join('')}
                         </div>
                     </div>
@@ -444,155 +351,163 @@
         function toggleAccordion(id) {
             const content = document.getElementById(`content-${id}`);
             const icon = document.getElementById(`icon-${id}`);
-            const isHidden = content.classList.contains('hidden');
-            
-            if(isHidden) {
+            if(content.classList.contains('hidden')) {
                 content.classList.remove('hidden');
                 icon.innerText = '－';
-                gsap.from(content, { height: 0, opacity: 0, duration: 0.4 });
             } else {
                 content.classList.add('hidden');
                 icon.innerText = '＋';
             }
         }
 
-        // --- GAME ---
         function initGame() {
-            gameShuffledCards = [...cards].sort(() => Math.random() - 0.5);
             gameIdx = 0;
-            
-            const targets = ["질문지법", "실험법", "면접법", "참여 관찰법", "문헌 연구법"];
-            document.getElementById('game-targets').innerHTML = targets.map(t => `
-                <button onclick="checkGameAnswer('${t}')" class="p-4 bg-white border-2 border-slate-200 rounded-2xl hover:border-indigo-500 hover:bg-indigo-50 font-bold text-slate-600 transition-all text-sm card-bounce">
-                    ${t}
-                </button>
-            `).join('');
-            
             updateGameCard();
         }
 
         function updateGameCard() {
             const display = document.getElementById('active-card');
-            if(gameIdx >= gameShuffledCards.length) {
-                display.innerHTML = "🎉 미션 완료!<br><span class='text-sm font-normal'>모든 특징을 정복했습니다.</span>";
-                confetti({ particleCount: 200, spread: 80, origin: { y: 0.6 } });
+            const targetArea = document.getElementById('game-targets');
+            const inst = document.getElementById('game-instruction');
+            activeSelections = [];
+
+            if(gameIdx >= gameCards.length) {
+                display.innerHTML = "🏆 완료!<br><span class='text-lg font-normal text-slate-400 mt-2'>모든 비교를 마쳤습니다.</span>";
+                inst.innerText = "종료";
+                targetArea.innerHTML = "";
+                confetti({ particleCount: 300, spread: 100, origin: { y: 0.6 } });
                 return;
             }
             
-            display.innerText = gameShuffledCards[gameIdx].t;
-            document.getElementById('game-progress').innerText = Math.round((gameIdx / gameShuffledCards.length) * 100) + "%";
-            gsap.from(display, { scale: 0.5, opacity: 0, rotation: 10, duration: 0.5, ease: "back.out(1.7)" });
+            const current = gameCards[gameIdx];
+            display.innerText = current.t;
+            document.getElementById('game-progress').innerText = Math.round((gameIdx / gameCards.length) * 100) + "%";
+            inst.innerText = current.type === 'ranking' ? "서열 순서대로 클릭!" : "모두 클릭!";
+
+            // 필터링 적용된 선지만 노출
+            const options = current.filter;
+            
+            targetArea.innerHTML = options.map(t => `
+                <button id="btn-${t}" onclick="checkGameAnswer('${t}')" class="target-btn p-5 bg-white border-2 border-slate-200 rounded-[2rem] hover:border-indigo-400 font-bold text-slate-700 shadow-md transition-all">
+                    ${t}
+                </button>
+            `).join('');
+            gsap.from(display, { scale: 0.7, opacity: 0, duration: 0.5 });
         }
 
         function checkGameAnswer(selected) {
-            const correct = gameShuffledCards[gameIdx].target;
-            const display = document.getElementById('active-card');
+            const current = gameCards[gameIdx];
+            const btn = document.getElementById(`btn-${selected}`);
             
-            if(selected === correct) {
-                gameIdx++;
-                document.body.classList.add('correct-flash');
-                setTimeout(() => document.body.classList.remove('correct-flash'), 400);
-                updateGameCard();
+            if(current.type === 'ranking') {
+                const nextTarget = current.targets[activeSelections.length];
+                if(selected === nextTarget) {
+                    activeSelections.push(selected);
+                    btn.classList.add('selected');
+                    btn.innerHTML = `<span class="bg-indigo-600 text-white w-6 h-6 inline-block rounded-full mr-2">${activeSelections.length}</span> ${selected}`;
+                    if(activeSelections.length === current.targets.length) completeTask();
+                } else {
+                    failAction();
+                }
             } else {
-                display.classList.add('wrong-shake', 'border-rose-500');
-                setTimeout(() => display.classList.remove('wrong-shake', 'border-rose-500'), 300);
+                if(current.targets.includes(selected)) {
+                    if(!activeSelections.includes(selected)) {
+                        activeSelections.push(selected);
+                        btn.classList.add('selected');
+                        if(activeSelections.length === current.targets.length) completeTask();
+                    }
+                } else {
+                    failAction();
+                }
             }
         }
 
-        // --- QUIZ ---
-        function resetQuiz() {
-            document.getElementById('quiz-intro').classList.remove('hidden');
-            document.getElementById('quiz-play').classList.add('hidden');
-            document.getElementById('quiz-finish').classList.add('hidden');
-            quizIdx = 0;
-            quizScore = 0;
+        function completeTask() {
+            gameIdx++;
+            document.body.classList.add('correct-flash');
+            setTimeout(() => {
+                document.body.classList.remove('correct-flash');
+                updateGameCard();
+            }, 500);
         }
 
-        function startQuiz() {
-            document.getElementById('quiz-intro').classList.add('hidden');
-            document.getElementById('quiz-play').classList.remove('hidden');
-            showQuiz();
+        function failAction() {
+            const display = document.getElementById('active-card');
+            display.classList.add('wrong-shake');
+            setTimeout(() => display.classList.remove('wrong-shake'), 300);
+            activeSelections = [];
+            document.querySelectorAll('.target-btn').forEach(b => {
+                b.classList.remove('selected');
+                b.innerText = b.id.replace('btn-', '');
+            });
+        }
+
+        function resetQuiz() { 
+            quizIdx = 0; 
+            quizScore = 0; 
+            document.getElementById('quiz-intro').classList.remove('hidden'); 
+            document.getElementById('quiz-play').classList.add('hidden'); 
+            document.getElementById('quiz-finish').classList.add('hidden'); 
+        }
+
+        function startQuiz() { 
+            document.getElementById('quiz-intro').classList.add('hidden'); 
+            document.getElementById('quiz-play').classList.remove('hidden'); 
+            showQuiz(); 
         }
 
         function showQuiz() {
-            const q = quiz[quizIdx];
+            const q = quizQuestions[quizIdx];
+            if(!q) return;
             document.getElementById('quiz-num').innerText = `Q${quizIdx + 1}`;
             document.getElementById('quiz-category').innerText = q.cat;
             document.getElementById('quiz-q').innerText = q.q;
             document.getElementById('quiz-score').innerText = Math.round(quizScore);
-            document.getElementById('quiz-bar').style.width = `${(quizIdx / quiz.length) * 100}%`;
-            
-            const options = document.getElementById('quiz-options');
-            options.innerHTML = q.o.map((opt, i) => `
-                <button onclick="handleQuizAnswer(${i})" class="quiz-opt-btn p-5 text-left border-2 border-slate-100 rounded-2xl hover:border-indigo-200 hover:bg-indigo-50 font-medium transition-all">
-                    <span class="inline-block w-8 h-8 rounded-full bg-slate-100 text-center leading-8 mr-3 font-bold">${i+1}</span> ${opt}
+            document.getElementById('quiz-bar').style.width = `${(quizIdx / quizQuestions.length) * 100}%`;
+            document.getElementById('quiz-options').innerHTML = q.o.map((opt, i) => `
+                <button onclick="handleQuizAnswer(${i})" class="quiz-opt-btn p-6 text-left border-2 border-slate-100 rounded-3xl hover:border-indigo-400 flex items-start gap-5 transition-all">
+                    <span class="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center text-lg font-black text-indigo-500">${i+1}</span>
+                    <span class="flex-1 text-xl text-slate-700">${opt}</span>
                 </button>
             `).join('');
-            
             document.getElementById('quiz-feedback').classList.add('hidden');
-            gsap.from("#quiz-card", { x: 100, opacity: 0, duration: 0.5 });
         }
 
         function handleQuizAnswer(idx) {
-            const q = quiz[quizIdx];
+            const q = quizQuestions[quizIdx];
+            document.getElementById('quiz-feedback').classList.remove('hidden');
             const btns = document.querySelectorAll('.quiz-opt-btn');
             btns.forEach(b => b.disabled = true);
             
-            const feedback = document.getElementById('quiz-feedback');
-            const fTitle = document.getElementById('feedback-title');
-            const fText = document.getElementById('feedback-text');
-            
-            feedback.classList.remove('hidden');
             if(idx === q.a) {
-                quizScore += (100 / quiz.length);
-                fTitle.innerText = "정답입니다! ✨";
-                fTitle.className = "text-xl font-black mb-2 text-emerald-600";
-                feedback.className = "p-8 rounded-3xl bg-emerald-50 border border-emerald-100";
-                confetti({ particleCount: 30, spread: 40, origin: { y: 0.9 } });
+                quizScore += (100 / quizQuestions.length);
+                document.getElementById('feedback-title').innerText = "정답! ✨";
+                document.getElementById('feedback-title').className = "text-3xl font-black mb-2 text-emerald-600";
+                confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
             } else {
-                fTitle.innerText = "틀렸습니다! 😢";
-                fTitle.className = "text-xl font-black mb-2 text-rose-600";
-                feedback.className = "p-8 rounded-3xl bg-rose-50 border border-rose-100";
-                btns[idx].classList.add('bg-rose-100', 'border-rose-300');
+                document.getElementById('feedback-title').innerText = "오답 😢";
+                document.getElementById('feedback-title').className = "text-3xl font-black mb-2 text-rose-600";
+                btns[idx].classList.add('bg-rose-50', 'border-rose-400');
             }
-            btns[q.a].classList.add('bg-emerald-100', 'border-emerald-300');
-            fText.innerHTML = q.d;
+            btns[q.a].classList.add('bg-emerald-50', 'border-emerald-400');
+            document.getElementById('feedback-text').innerHTML = `<b>정답: ${q.a + 1}번</b><br>${q.d}`;
         }
 
         function nextQuiz() {
             quizIdx++;
-            if(quizIdx < quiz.length) {
-                showQuiz();
-            } else {
-                showResult();
-            }
+            if(quizIdx < quizQuestions.length) showQuiz();
+            else showResult();
         }
 
         function showResult() {
             document.getElementById('quiz-play').classList.add('hidden');
             document.getElementById('quiz-finish').classList.remove('hidden');
-            
-            const final = Math.round(quizScore);
-            document.getElementById('result-score-text').innerText = `${final}점`;
-            
-            // Score circle animation
+            document.getElementById('result-score-text').innerText = Math.round(quizScore);
             const circle = document.getElementById('result-circle');
-            const offset = 440 - (440 * final) / 100;
-            gsap.to(circle, { strokeDashoffset: offset, duration: 1.5, ease: "power2.out" });
-            
-            let comment = "";
-            if(final === 100) comment = "자료 수집 방법의 신이시군요! 완벽합니다. 👑";
-            else if(final >= 80) comment = "매우 우수합니다! 수능 1등급이 머지않았어요. 🔥";
-            else if(final >= 60) comment = "기본기는 탄탄합니다. 비교 포인트를 조금 더 보강해볼까요? 👍";
-            else comment = "학습 정리 섹션을 다시 한 번 정독해보는 것을 추천해요! 📖";
-            
-            document.getElementById('result-comment').innerText = comment;
-            confetti({ particleCount: 250, spread: 120, origin: { y: 0.6 } });
+            circle.style.strokeDashoffset = 722 - (722 * Math.round(quizScore)) / 100;
         }
 
-        // Start
         window.onload = () => changeTab('home');
-
     </script>
 </body>
 </html>
